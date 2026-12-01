@@ -190,7 +190,7 @@
     "aws-sdk": false,
     "isomorphic-fetch@<2.2.1": ">=3.0.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz",
-    "cross-spawn": "^6.0.6",
+    "cross-spawn": "^6.0.10",
     "formidable": "^3.5.1",
     "on-headers": "^1.1.0",
     "handlebars": "^4.7.8",

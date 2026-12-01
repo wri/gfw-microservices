@@ -324,9 +324,9 @@ export const manualTranslations = {
       es: 'Esta lista no fue procesada porque excedería los límites de uso actuales de su organización. Contacte a nuestro equipo para aumentar los límites. Después de que los límites hayan sido aumentados, haga clic en "enviar para análisis" para reintentar.',
       pt: 'Esta lista não foi processada porque excederia os limites de uso atuais da sua organização. Contate nossa equipe para aumentar os limites. Depois que os limites forem aumentados, clique em "enviar para análise" para tentar novamente.',
     },
-  'New ways forward as GFW Pro retires on December 31, 2026': {
-    es: 'Nuevas alternativas ante el retiro de GFW Pro el 31 de diciembre de 2026',
-    pt: 'Novos caminhos enquanto o GFW Pro é desativado em 31 de dezembro de 2026',
+  'GFW Pro is retiring on December 31, 2026': {
+    es: 'GFW Pro se retirará el 31 de diciembre de 2026',
+    pt: 'O GFW Pro será desativado em 31 de dezembro de 2026',
   },
   'As part of the evolution from Global Forest Watch into Global Nature Watch, we are consolidating our product suite and GFW Pro, including both the web interface and the API, will retire on December 31, 2026. Global Nature Watch offers two transition paths.':
     {

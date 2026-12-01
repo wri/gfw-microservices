@@ -10,9 +10,7 @@ const EXPORT_LINK = 'https://globalnaturewatch.org/help/gfw-pro/guides/share-rec
 export default function RetirementBanner({ dismissible = false, mb = 2 }) {
   const [dismissed, setDismissed] = useState(false);
 
-  const tTitle = useTransifexTranslation(
-    'New ways forward as GFW Pro retires on December 31, 2026'
-  );
+  const tTitle = useTransifexTranslation('GFW Pro is retiring on December 31, 2026');
   const tIntro = useTransifexTranslation(
     'As part of the evolution from Global Forest Watch into Global Nature Watch, we are consolidating our product suite and GFW Pro, including both the web interface and the API, will retire on December 31, 2026. Global Nature Watch offers two transition paths.'
   );
@@ -53,14 +51,21 @@ export default function RetirementBanner({ dismissible = false, mb = 2 }) {
         zIndex: 1,
         borderRadius: 1.5,
         mb,
-        border: (theme) => `1px solid ${theme.palette.secondary[300]}`,
-        backgroundColor: (theme) => theme.palette.secondary[100],
-        color: (theme) => theme.palette.secondary[900],
-        '& svg': { color: (theme) => theme.palette.secondary[700] },
+        border: (theme) => `1px solid ${theme.palette.error.main}`,
+        backgroundColor: (theme) => theme.palette.error[100],
+        color: (theme) => theme.palette.text.primary,
+        '& svg': { color: (theme) => theme.palette.error[500] },
+        '& a': {
+          color: (theme) => theme.palette.error.main,
+          textDecoration: 'underline',
+        },
       }}
     >
       <AlertTitle sx={{ display: 'flex', alignItems: 'center' }}>
-        <Typography variant="body1" sx={{ fontWeight: 500, flexGrow: 1 }}>
+        <Typography
+          variant="body1"
+          sx={{ fontWeight: 500, flexGrow: 1, color: (theme) => theme.palette.error.main }}
+        >
           {tTitle}
         </Typography>
       </AlertTitle>

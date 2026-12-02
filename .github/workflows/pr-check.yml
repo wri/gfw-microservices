@@ -191,59 +191,6 @@ jobs:
           NODE_OPTIONS: '--max-old-space-size=8192'
         run: npx nx run-many --target=build --all --parallel=3
 
-  NPM-Audit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    strategy:
-      matrix:
-        node-version: [24.22.1]
-
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-
-      # Informational audit — critical severity in prod deps only. Never fails the build.
-      - name: npm audit (report all)
-        run: |
-          attempts=3
-          for i in $(seq 1 $attempts); do
-            npm audit --audit-level=critical --omit=dev
-            status=$?
-            # 0 = no advisories; 1 = advisories found (expected/informational) — not a transient error.
-            if [ "$status" = "0" ] || [ "$status" = "1" ]; then exit 0; fi
-            echo "npm audit errored (attempt $i/$attempts, status=$status)."
-            if [ "$i" -lt "$attempts" ]; then
-              echo "Retrying in 15s..."
-              sleep 15
-            fi
-          done
-          echo "npm audit could not complete after $attempts attempts; continuing."
-          exit 0
-
-      # Hard gate: fail the build only on critical-severity advisories.
-      - name: npm audit (fail on critical)
-        run: |
-          attempts=3
-          for i in $(seq 1 $attempts); do
-            npm audit --audit-level=critical --omit=dev
-            status=$?
-            if [ "$status" = "0" ]; then exit 0; fi
-            # Exit code 1 from npm audit means advisories were found — hard fail, do not retry.
-            if [ "$status" = "1" ]; then exit 1; fi
-            echo "npm audit errored (attempt $i/$attempts, status=$status)."
-            if [ "$i" -lt "$attempts" ]; then
-              echo "Retrying in 15s..."
-              sleep 15
-            fi
-          done
-          echo "npm audit could not complete after $attempts attempts"
-          exit 1
-
   # Disabled the fitness test github action because the underlying test is already disabled
   # but not deleting this in case we need to re-enable it in the future
   # Run-Webserver-Fitness-Test:

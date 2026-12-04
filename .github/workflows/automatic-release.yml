@@ -1,9 +1,11 @@
 name: QA Release Workflow
 
 on:
-  schedule:
-    # Runs at 5 AM UTC (12AM/1AM ET depending in daylight savings) every weekday
-    - cron: '0 5 * * 1-5'
+  # Manual trigger only while the product is winding down.
+  workflow_dispatch:
+  # Scheduled trigger disabled because the product is shutting down soon.
+  # Runs at 5 AM UTC (12AM/1AM ET depending on daylight savings) every weekday
+  # - cron: '0 5 * * 1-5'
 
 jobs:
   createRelease:

@@ -1,0 +1,2 @@
+# Build output — regenerate with `node tools/splash_s3/build.js --minify`
+dist/

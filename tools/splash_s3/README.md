@@ -25,11 +25,15 @@ Output lands in `tools/splash_s3/dist/`:
 
 ```
 dist/index.html            entry document (meta tags, fonts, noscript fallback)
-dist/splash.js             React + MUI bundle (IIFE, no module loader needed)
-dist/splash.css            base body/link styles
+dist/splash-<hash>.js      React + MUI bundle (IIFE, no module loader needed)
+dist/splash-<hash>.css     base body/link styles
 dist/gnw-logo-<hash>.png   logo asset emitted by esbuild
-dist/favicon.png           favicon (copy of the GNW logo)
+dist/favicon-<hash>.png    favicon (copy of the GNW logo)
 ```
+
+Every asset except `index.html` is content-addressed: its filename changes
+whenever its contents do. `index.html` is rewritten at build time to reference
+the hashed filenames.
 
 Options:
 
@@ -39,7 +43,9 @@ Options:
 | `--minify`        | Minify the JS bundle                                       |
 | `--sourcemap`     | Emit a source map alongside the bundle                     |
 
-The build always wipes `--outdir` first, so stale hashed assets never linger.
+The build always wipes `--outdir` first, so stale hashed assets never linger. It
+refuses an `--outdir` that is this folder or one of its ancestors (e.g.
+`--outdir .`), so a typo cannot delete the sources.
 
 ## Deploy to S3
 
@@ -61,9 +67,9 @@ Recommended bucket/CDN settings:
 
 - **Index document**: `index.html`
 - **Error document**: `index.html` (so unknown paths still show the notice)
-- **Cache-Control**: `splash.js` and the hashed logo are content-addressed by hash
-  in the filename, so they can be cached aggressively; `index.html` should be
-  short-lived (`max-age=300`) so copy changes propagate.
+- **Cache-Control**: every asset except `index.html` is content-addressed by hash
+  in the filename, so they can all be cached aggressively. `index.html` must stay
+  short-lived (`max-age=300`) so new asset hashes are picked up after a deploy.
 - **Content types**: `aws s3 sync` infers these from the file extension; no
   metadata overrides are needed.
 

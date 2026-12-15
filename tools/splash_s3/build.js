@@ -22,7 +22,7 @@
 const { build } = require('esbuild');
 const { createHash } = require('node:crypto');
 const { mkdir, readFile, readdir, rm, writeFile } = require('node:fs/promises');
-const { basename, extname, join, resolve, sep } = require('node:path');
+const { basename, extname, isAbsolute, join, relative, resolve } = require('node:path');
 
 const here = __dirname;
 
@@ -38,9 +38,15 @@ const minify = hasFlag('minify');
 const sourcemap = hasFlag('sourcemap');
 
 // The build wipes `outdir` before writing. Refuse any path that is this script's
-// own directory or one of its ancestors (e.g. `--outdir .` or `--outdir ..`),
-// which would delete the sources before anything is emitted.
-if (outdir === here || here.startsWith(outdir + sep)) {
+// own directory or one of its ancestors (e.g. `--outdir .`, `--outdir ..` or
+// `--outdir /`), which would delete the sources before anything is emitted.
+// Comparing via `relative` avoids the `//` prefix bug that a naive
+// `here.startsWith(outdir + sep)` check has when `outdir` is the filesystem root.
+const relativeToOutdir = relative(outdir, here);
+if (
+  relativeToOutdir === '' ||
+  (!relativeToOutdir.startsWith('..') && !isAbsolute(relativeToOutdir))
+) {
   throw new Error(`Refusing to wipe source directory: ${outdir}`);
 }
 

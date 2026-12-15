@@ -12,7 +12,7 @@ import { useSplashTranslation } from '../i18n/useSplashTranslation';
 const BLOG_LINK =
   'https://pro-news.globalforestwatch.org/news-events/gfw-pro-is-consolidating-into-global-nature-watch';
 const GNW_HORIZON_LINK = 'https://horizon.globalnaturewatch.org/';
-const GNW_DATA_LINK = 'https://globalnaturewatch.org/';
+const GNW_DATA_LINK = 'https://datasets.wri.org/datasets/gnw-self-hosted-monitoring';
 const SUPPORT_EMAIL = 'GFWPROsupport@wri.org';
 const PRIVACY_LINK = 'https://www.globalforestwatch.org/privacy-policy';
 const TERMS_LINK = 'https://www.globalforestwatch.org/terms-of-use';

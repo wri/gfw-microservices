@@ -9,7 +9,7 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
  * SPLASH_PAGE_DATE overrides the activation date (ISO string), e.g. for
  * local preview: SPLASH_PAGE_DATE=2020-01-01
  */
-export const DEFAULT_SPLASH_PAGE_DATE = '2026-12-31T23:59:59Z';
+export const DEFAULT_SPLASH_PAGE_DATE = '2026-11-31T23:59:59Z';
 
 /**
  * Page routes that serve the splash page once it is active. Exact matches

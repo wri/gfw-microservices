@@ -13,33 +13,34 @@ const BLOG_LINK =
   'https://pro-news.globalforestwatch.org/news-events/gfw-pro-is-consolidating-into-global-nature-watch';
 const GNW_HORIZON_LINK = 'https://horizon.globalnaturewatch.org/';
 const GNW_DATA_LINK = 'https://datasets.wri.org/datasets/gnw-self-hosted-monitoring';
-const SUPPORT_EMAIL = 'GFWPROsupport@wri.org';
+const SUPPORT_LINK =
+  'https://globalnaturewatch.zendesk.com/hc/en-us/requests/new?ticket_form_id=52669376024851';
 const PRIVACY_LINK = 'https://www.globalforestwatch.org/privacy-policy';
 const TERMS_LINK = 'https://www.globalforestwatch.org/terms-of-use';
 
 const CARDS = [
   {
-    kicker: 'Web-based map & monitoring',
-    title: 'Go to GNW Horizon (preview mode)',
-    text: 'Dashboards for monitoring natural forest loss and more, plus AI-enabled features that help you interpret data, select the right datasets for you and generate custom charts.',
-    linkLabel: 'horizon.globalnaturewatch.org →',
-    href: GNW_HORIZON_LINK,
-    variant: 'primary',
-    Icon: PublicIcon,
-  },
-  {
-    kicker: 'Open-source data & programmatic access',
+    kicker: 'Recommended for GFW Pro API users',
     title: 'Access GNW self-hosted monitoring (SHM) datasets',
-    text: "Download and integrate GNW's supply chain-oriented open data directly — tree cover loss, natural forest, integrated forest alerts, GHG emissions and more.",
+    text: 'Run GFW Pro’s post-2020 forest loss and alert analysis on your own infrastructure, with outputs designed to align with GFW Pro results. Open data and scripts.',
     linkLabel: 'Access data & documentation →',
     href: GNW_DATA_LINK,
     variant: 'primary',
     Icon: StorageIcon,
   },
   {
+    kicker: 'Web-based map & monitoring',
+    title: 'Go to GNW Horizon (preview mode)',
+    text: 'Dashboards for monitoring natural forest loss and more, plus AI-enabled features that help you interpret data, select the right datasets for you and generate custom charts.',
+    linkLabel: 'Explore GNW Horizon →',
+    href: GNW_HORIZON_LINK,
+    variant: 'primary',
+    Icon: PublicIcon,
+  },
+  {
     kicker: 'Announcement',
     title: 'Read the full announcement',
-    text: "What's changing, what data has migrated and everything you need to know about the transition to GNW.",
+    text: "What's changing and which datasets and analyses are available in GNW.",
     linkLabel: 'Read the announcement →',
     href: BLOG_LINK,
     variant: 'default',
@@ -48,9 +49,9 @@ const CARDS = [
   {
     kicker: 'Support',
     title: 'Get help',
-    text: 'Get answers to questions about your data, subscriptions and how to get set up on the new platform.',
+    text: 'Questions about moving to GNW Horizon or Self-Hosted Monitoring? Contact our support team.',
     linkLabel: 'Submit a support request →',
-    href: `mailto:${SUPPORT_EMAIL}`,
+    href: SUPPORT_LINK,
     variant: 'default',
     Icon: EmailIcon,
   },
@@ -65,8 +66,8 @@ const renderCard = (card, t) => (
       p: 3,
       borderRadius: 2,
       border: 1,
-      borderColor: card.variant === 'default' ? 'neutral.300' : 'primary.main',
-      backgroundColor: card.variant === 'default' ? 'background.paper' : 'primary.main',
+      borderColor: card.variant === 'default' ? 'primary.300' : 'primary.main',
+      backgroundColor: card.variant === 'default' ? 'primary.200' : 'primary.main',
       color: card.variant === 'default' ? 'text.primary' : 'primary.900',
     }}
   >
@@ -79,7 +80,7 @@ const renderCard = (card, t) => (
         alignItems: 'center',
         justifyContent: 'center',
         mb: 1.5,
-        backgroundColor: card.variant === 'default' ? 'primary.100' : 'rgba(255, 255, 255, 0.25)',
+        backgroundColor: card.variant === 'default' ? 'primary.300' : 'rgba(255, 255, 255, 0.25)',
       }}
     >
       <card.Icon
@@ -265,7 +266,9 @@ export default function Splash() {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
           <LanguageMenu language={language} onLanguageChange={setLanguage} />
           <Link
-            href={`mailto:${SUPPORT_EMAIL}`}
+            href={SUPPORT_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{ fontSize: 14, fontWeight: 500, color: 'inherit', whiteSpace: 'nowrap' }}
           >
             {t('Need help? Contact us →')}

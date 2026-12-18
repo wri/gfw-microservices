@@ -52,23 +52,27 @@ export const SPLASH_TRANSLATIONS = {
     es: 'Ir a GNW Horizon (modo de vista previa)',
     pt: 'Ir para o GNW Horizon (modo de pré-visualização)',
   },
+  'Explore GNW Horizon →': {
+    es: 'Explorar GNW Horizon →',
+    pt: 'Explorar o GNW Horizon →',
+  },
   'Dashboards for monitoring natural forest loss and more, plus AI-enabled features that help you interpret data, select the right datasets for you and generate custom charts.':
     {
       es: 'Paneles para monitorear la pérdida de bosque natural y más, además de funciones con IA que te ayudan a interpretar los datos, seleccionar los conjuntos de datos adecuados para ti y generar gráficos personalizados.',
       pt: 'Painéis para monitorar a perda de floresta natural e muito mais, além de recursos com IA que ajudam você a interpretar dados, selecionar os conjuntos de dados certos para você e gerar gráficos personalizados.',
     },
-  'Open-source data & programmatic access': {
-    es: 'Datos de código abierto y acceso programático',
-    pt: 'Dados de código aberto e acesso programático',
+  'Recommended for GFW Pro API users': {
+    es: 'Recomendado para usuarios de la API de GFW Pro',
+    pt: 'Recomendado para usuários da API do GFW Pro',
   },
   'Access GNW self-hosted monitoring (SHM) datasets': {
     es: 'Accede a los conjuntos de datos de monitoreo autohospedado (SHM) de GNW',
     pt: 'Acesse os conjuntos de dados de monitoramento auto-hospedado (SHM) do GNW',
   },
-  "Download and integrate GNW's supply chain-oriented open data directly — tree cover loss, natural forest, integrated forest alerts, GHG emissions and more.":
+  'Run GFW Pro’s post-2020 forest loss and alert analysis on your own infrastructure, with outputs designed to align with GFW Pro results. Open data and scripts.':
     {
-      es: 'Descarga e integra directamente los datos abiertos de GNW orientados a cadenas de suministro: pérdida de cobertura arbórea, bosque natural, alertas integradas de perturbación forestal, emisiones de GEI y más.',
-      pt: 'Baixe e integre diretamente os dados abertos do GNW orientados a cadeias de suprimentos: perda de cobertura florestal, floresta natural, alertas integrados de perturbação florestal, emissões de GEE e mais.',
+      es: 'Ejecuta el análisis de pérdida forestal y alertas posteriores a 2020 de GFW Pro en tu propia infraestructura, con resultados diseñados para alinearse con los resultados de GFW Pro. Datos abiertos y scripts.',
+      pt: 'Execute a análise de perda florestal e alertas pós-2020 do GFW Pro em sua própria infraestrutura, com resultados projetados para se alinhar aos resultados do GFW Pro. Dados abertos e scripts.',
     },
   'Access data & documentation →': {
     es: 'Acceder a datos y documentación →',
@@ -82,11 +86,10 @@ export const SPLASH_TRANSLATIONS = {
     es: 'Lee el anuncio completo',
     pt: 'Leia o anúncio completo',
   },
-  "What's changing, what data has migrated and everything you need to know about the transition to GNW.":
-    {
-      es: 'Qué está cambiando, qué datos se han migrado y todo lo que necesitas saber sobre la transición a GNW.',
-      pt: 'O que está mudando, quais dados foram migrados e tudo o que você precisa saber sobre a transição para o GNW.',
-    },
+  "What's changing and which datasets and analyses are available in GNW.": {
+    es: 'Qué está cambiando y qué conjuntos de datos y análisis están disponibles en GNW.',
+    pt: 'O que está mudando e quais conjuntos de dados e análises estão disponíveis no GNW.',
+  },
   'Read the announcement →': {
     es: 'Leer el anuncio →',
     pt: 'Ler o anúncio →',
@@ -99,11 +102,10 @@ export const SPLASH_TRANSLATIONS = {
     es: 'Obtener ayuda',
     pt: 'Obter ajuda',
   },
-  'Get answers to questions about your data, subscriptions and how to get set up on the new platform.':
-    {
-      es: 'Obtén respuestas a preguntas sobre tus datos, suscripciones y cómo configurarte en la nueva plataforma.',
-      pt: 'Obtenha respostas para perguntas sobre seus dados, assinaturas e como se configurar na nova plataforma.',
-    },
+  'Questions about moving to GNW Horizon or Self-Hosted Monitoring? Contact our support team.': {
+    es: '¿Preguntas sobre cómo pasar a GNW Horizon o Self-Hosted Monitoring? Contacta a nuestro equipo de soporte.',
+    pt: 'Perguntas sobre a migração para o GNW Horizon ou Self-Hosted Monitoring? Entre em contato com nossa equipe de suporte.',
+  },
   'Submit a support request →': {
     es: 'Enviar una solicitud de soporte →',
     pt: 'Enviar uma solicitação de suporte →',
